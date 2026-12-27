@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldChat - Комнаты</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="chat-layout">
+        <!-- ЛЕВАЯ ПАНЕЛЬ: СПИСОК КОМНАТ -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo-small">WorldChat</h2>
+                <div class="user-info">
+                    <span id="current-username">Гость</span>
+                    <button onclick="logout()" class="btn-logout">Выйти</button>
+                </div>
+            </div>
+            <div class="global-chat-btn" onclick="joinRoom(0, '🌍 Глобальный чат', 'Общайтесь со всеми участниками платформы')">
+            🌍 Глобальный чат
+            </div>
+            <button class="btn-create-room" onclick="openModal()">+ Создать комнату</button>
+
+
+            <div class="filter-bar">
+                <input type="text" id="filter-search" class="filter-input" placeholder="🔍 Поиск по названию...">
+                <select id="filter-category" class="filter-select">
+                    <option value="all">Все категории</option>
+                    <option value="general">💬 Общее</option>
+                    <option value="samara">📍 Самара</option>
+                    <option value="hobby">🎨 Хобби</option>
+                    <option value="gaming">🎮 Игры</option>
+                    <option value="ga">Ярославль</option>
+                </select>
+            </div>
+
+            <!-- Сюда JS будет рисовать комнаты -->
+            <div class="rooms-list" id="rooms-list"></div>
+
+            
+        </aside>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ: ЧАТ -->
+        <main class="main-chat">
+            <header class="chat-header">
+                <div>
+                    <h3 id="chat-room-name">🌍 Глобальный чат</h3>
+                    <p id="chat-room-desc" class="chat-desc">Общайтесь со всеми участниками платформы</p>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messages-container">
+                <!-- Сюда будут падать сообщения -->
+                <div class="message system-message">Добро пожаловать в чат! Выберите комнату слева или создайте новую.</div>
+            </div>
+
+
+            <div class="chat-input-area">
+                <div id="emoji-picker" class="emoji-picker">
+                    <span>😀</span><span>😂</span><span>😍</span><span>🥰</span>
+                    <span>🔥</span><span>😎</span><span>👎</span><span>😢</span>
+                    <span>😡</span><span>👍</span><span>❤️</span><span>🎉</span>
+                    <span>🤝</span>
+                </div>
+                <button class="btn-icon" onclick="document.getElementById('file-input').click()" title="Прикрепить файл">📎</button>
+                <input type="file" id="file-input" style="display: none;" onchange="handleFileSelect(event)">
+                <input type="text" id="message-input" placeholder="Напишите сообщение..." autocomplete="off">
+                <input type="file" id="file-input" hidden>
+                <button class="btn-icon" id="emoji-btn" title="Смайлы">😊</button>
+            
+
+            <div id="file-preview" class="file-preview" style="display: none;">
+                <span id="file-preview-name">filename.jpg</span>
+                <button class="btn-remove-file" onclick="removeSelectedFile()">✕</button>
+            </div>
+                    
+
+                
+                <button class="btn-send" onclick="sendMessage()">➤</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: СОЗДАНИЕ КОМНАТЫ -->
+    <div id="create-room-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>Создать новую комнату</h2>
+            <form id="create-room-form">
+                <div class="input-group">
+                    <label>Название комнаты</label>
+                    <input type="text" id="new-room-name" required placeholder="Например: Ищу компанию в Самаре">
+                </div>
+                <div class="input-group">
+                    <label>Описание</label>
+                    <input type="text" id="new-room-desc" placeholder="Кратко о теме комнаты">
+                </div>
+                <div class="input-group">
+                    <label>Категория</label>
+                    <select id="new-room-category" style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                        <option value="general">Общее</option>
+                        <option value="samara">Самара и область</option>
+                        <option value="hobby">Хобби и интересы</option>
+                        <option value="gaming">Игры</option>
+                        <option value="ga">Ярославль</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary full-width">Создать</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/script.js?v=3"></script>
+
+    <div id="delete-room-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center; border: 1px solid rgba(255, 107, 107, 0.3);">
+            <h2 style="color: #ff6b6b; margin-bottom: 15px; font-size: 22px;">⚠️ Удаление комнаты</h2>
+            <p style="margin-bottom: 10px; color: rgba(255,255,255,0.8); font-size: 15px;">
+                Вы уверены, что хотите удалить комнату
+            </p>
+            <p style="margin-bottom: 20px; color: white; font-size: 18px; font-weight: 700;">
+                "<span id="delete-room-name">Название</span>"?
+            </p>
+            <p style="font-size: 13px; color: #ff9999; margin-bottom: 30px; line-height: 1.4;">
+                Это действие нельзя отменить.<br>Все сообщения в комнате будут безвозвратно удалены.
+            </p>
+            
+            <div style="display: flex; gap: 12px; justify-content: center;">
+                <button class="btn-cancel" onclick="closeDeleteModal()">Отмена</button>
+                <button class="btn-danger" onclick="confirmDeleteRoom()">Да, удалить</button>
+            </div8>
+        </div>
+    </div>
+</body>
+</html>

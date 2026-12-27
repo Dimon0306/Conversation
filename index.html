@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>WorldChat — Общайся по интересам</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Экран 1: Анимация с Землей и чатами -->
+    <div id="intro-screen" class="screen active">
+        <div class="earth-container">
+            <!-- Найди этот блок: -->
+<!-- <div class="earth"></div> -->
+
+<!-- И замени его на этот SVG: -->
+<svg class="earth-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- Градиент океана -->
+        <radialGradient id="oceanGradient" cx="30%" cy="30%">
+            <stop offset="0%" stop-color="#4a9eff"/>
+            <stop offset="50%" stop-color="#1e5fbf"/>
+            <stop offset="100%" stop-color="#0a2540"/>
+        </radialGradient>
+        
+        <!-- Градиент для континентов -->
+        <radialGradient id="landGradient" cx="30%" cy="30%">
+            <stop offset="0%" stop-color="#4ade80"/>
+            <stop offset="50%" stop-color="#22c55e"/>
+            <stop offset="100%" stop-color="#15803d"/>
+        </radialGradient>
+        
+        <!-- Свечение атмосферы -->
+        <radialGradient id="atmosphereGradient" cx="50%" cy="50%">
+            <stop offset="70%" stop-color="transparent"/>
+            <stop offset="85%" stop-color="rgba(100, 180, 255, 0.3)"/>
+            <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        
+        <!-- Блик от солнца -->
+        <radialGradient id="sunlightGradient" cx="25%" cy="25%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.4)"/>
+            <stop offset="40%" stop-color="rgba(255,255,255,0.1)"/>
+            <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        
+        <!-- Тень для объема -->
+        <radialGradient id="shadowGradient" cx="70%" cy="70%">
+            <stop offset="0%" stop-color="transparent"/>
+            <stop offset="60%" stop-color="rgba(0,0,0,0.3)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0.7)"/>
+        </radialGradient>
+        
+        <!-- Маска для обрезки по кругу -->
+        <clipPath id="earthClip">
+            <circle cx="200" cy="200" r="150"/>
+        </clipPath>
+    </defs>
+    
+    <!-- Внешнее свечение (атмосфера) -->
+    <circle cx="200" cy="200" r="180" fill="url(#atmosphereGradient)"/>
+    
+    <!-- Основа планеты (океан) -->
+    <circle cx="200" cy="200" r="150" fill="url(#oceanGradient)"/>
+    
+    <!-- Группа континентов, которая будет вращаться -->
+    <g clip-path="url(#earthClip)" class="continents">
+        <!-- Северная Америка -->
+        <path d="M 80 120 Q 90 100 120 95 Q 140 100 145 120 L 150 140 Q 145 160 130 165 Q 115 170 105 160 L 95 145 Q 85 135 80 120 Z" 
+              fill="url(#landGradient)"/>
+        
+            
+        <!-- Южная Америка -->
+        <path d="M 130 180 Q 140 175 150 185 L 155 210 Q 150 240 140 260 Q 135 270 125 265 L 120 245 Q 115 220 120 200 Q 125 190 130 180 Z" 
+              fill="url(#landGradient)"/>
+        
+        <!-- Европа и Африка -->
+        <path d="M 210 110 Q 225 105 235 115 L 240 130 Q 235 140 225 140 L 220 135 Q 215 125 210 120 Z" 
+              fill="url(#landGradient)"/>
+        <path d="M 215 145 Q 230 140 245 150 L 255 175 Q 260 200 255 225 Q 250 250 240 265 Q 230 275 225 265 L 220 240 Q 215 215 215 190 Q 210 170 215 145 Z" 
+              fill="url(#landGradient)"/>
+        
+        <!-- Азия (часть) -->
+        <path d="M 250 95 Q 275 90 295 100 Q 310 115 315 135 L 310 155 Q 300 160 285 155 L 275 145 Q 265 135 260 125 Q 255 110 250 95 Z" 
+              fill="url(#landGradient)"/>
+        
+        <!-- Австралия -->
+        <path d="M 300 220 Q 315 215 325 225 L 330 240 Q 325 255 315 255 Q 305 250 300 240 Z" 
+              fill="url(#landGradient)"/>
+        
+        <!-- Дублирующие континенты для эффекта вращения (слева) -->
+        <g transform="translate(-400, 0)">
+            <path d="M 80 120 Q 90 100 120 95 Q 140 100 145 120 L 150 140 Q 145 160 130 165 Q 115 170 105 160 L 95 145 Q 85 135 80 120 Z" 
+                  fill="url(#landGradient)"/>
+            <path d="M 130 180 Q 140 175 150 185 L 155 210 Q 150 240 140 260 Q 135 270 125 265 L 120 245 Q 115 220 120 200 Q 125 190 130 180 Z" 
+                  fill="url(#landGradient)"/>
+            <path d="M 210 110 Q 225 105 235 115 L 240 130 Q 235 140 225 140 L 220 135 Q 215 125 210 120 Z" 
+                  fill="url(#landGradient)"/>
+            <path d="M 215 145 Q 230 140 245 150 L 255 175 Q 260 200 255 225 Q 250 250 240 265 Q 230 275 225 265 L 220 240 Q 215 215 215 190 Q 210 170 215 145 Z" 
+                  fill="url(#landGradient)"/>
+            <path d="M 250 95 Q 275 90 295 100 Q 310 115 315 135 L 310 155 Q 300 160 285 155 L 275 145 Q 265 135 260 125 Q 255 110 250 95 Z" 
+                  fill="url(#landGradient)"/>
+            <path d="M 300 220 Q 315 215 325 225 L 330 240 Q 325 255 315 255 Q 305 250 300 240 Z" 
+                  fill="url(#landGradient)"/>
+        </g>
+        
+        <!-- Облака -->
+        <ellipse cx="150" cy="130" rx="30" ry="8" fill="rgba(255,255,255,0.6)"/>
+        <ellipse cx="280" cy="180" rx="25" ry="7" fill="rgba(255,255,255,0.5)"/>
+        <ellipse cx="180" cy="230" rx="35" ry="9" fill="rgba(255,255,255,0.4)"/>
+    </g>
+    
+    <!-- Тень для объема -->
+    <circle cx="200" cy="200" r="150" fill="url(#shadowGradient)"/>
+    
+    <!-- Блик от солнца -->
+    <circle cx="200" cy="200" r="150" fill="url(#sunlightGradient)"/>
+    
+    <!-- Внешний ободок атмосферы -->
+    <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(150, 200, 255, 0.4)" stroke-width="2"/>
+</svg>
+            
+            <!-- Имитация чатов, летающих вокруг Земли -->
+            <div class="chat-bubble bubble-1">💬 Привет!</div>
+            <div class="chat-bubble bubble-2">🎉 Кто гулять?</div>
+            <div class="chat-bubble bubble-3">📸 Фото!</div>
+            <div class="chat-bubble bubble-4">🎮 Играем?</div>
+            <div class="chat-bubble bubble-5">🍕 Ищу любовь</div>
+            <div class="chat-bubble bubble-6">🎵 Музыка</div>
+            <div class="chat-bubble bubble-7">🎵 Работа</div>
+            <div class="chat-bubble bubble-8">🎵 Отдых на природе</div>
+            <div class="chat-bubble bubble-9">🎵 Экстрим</div>
+        </div>
+        
+        <div class="intro-text">
+            <h1>WorldChat</h1>
+            <p>Объединяем людей по интересам</p>
+        </div>
+    </div>
+    
+    <!-- Экран 2: Приветствие с кнопкой -->
+    <div id="welcome-screen" class="screen">
+        <div class="welcome-content">
+            <h1 class="logo">WorldChat</h1>
+            <p class="tagline">Создай комнату. Найди своих.</p>
+            <button class="btn-primary" onclick="showLogin()">Create Room</button>
+            <button class="btn-secondary" onclick="showLogin()">Войти</button>
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
