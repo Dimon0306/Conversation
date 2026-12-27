@@ -1,6 +1,6 @@
 console.log("🚀 Скрипт загружен!");
 
-const API_URL = "http://localhost:8000";
+const API_URL = window.location.origin;
 let currentRoomId = null;
 let ws = null;
 let reconnectAttempts = 0;
@@ -433,7 +433,8 @@ function joinRoom(roomId, roomName, roomDesc) {
         ws.close();
     }
     
-    ws = new WebSocket(`ws://localhost:8000/ws/${roomId}`);
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    ws = new WebSocket(`${protocol}//${window.location.host}/ws/${roomId}`);
 
     ws.onopen = () => {
         reconnectAttempts = 0;
