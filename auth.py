@@ -9,7 +9,7 @@ from models import User
 import os
 
 # ⚠️ В продакшене храни в переменных окружения!
-SECRET_KEY = os.getenv("SECRET_KEY", "fallback")
+SECRET_KEY = "твой_супер_секретный_ключ_минимум_32_символа"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 24 часа
 
